@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-5">
+Find Work
+</h1>
+
+<div class="row">
+
+{% for job in jobs %}
+
+<div class="col-md-6">
+
+<div class="card p-4 shadow mb-4">
+
+<h3>
+{{ job.title }}
+</h3>
+
+<p>
+{{ job.description }}
+</p>
+
+<h5 class="text-success">
+₹{{ job.budget }}
+</h5>
+
+<p>
+Posted by:
+<strong>
+{{ job.client.username }}
+</strong>
+</p>
+
+<a href="/bid/{{ job.id }}/"
+class="btn btn-success">
+
+Submit Proposal
+
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-warning">
+
+No jobs available
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

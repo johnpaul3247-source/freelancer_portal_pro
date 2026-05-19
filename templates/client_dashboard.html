@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-5 text-center">
+Client Dashboard
+</h1>
+
+<div class="row mb-5">
+
+<div class="col-md-4">
+
+<div class="card text-center p-4 shadow">
+
+<h2>{{ total_bids }}</h2>
+
+<p>Total Freelancer Bids</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card text-center p-4 shadow">
+
+<h2>{{ active_jobs }}</h2>
+
+<p>Active Jobs</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card text-center p-4 shadow">
+
+<h2>{{ completed_jobs }}</h2>
+
+<p>Finished Works</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% for item in job_bids %}
+
+<div class="card p-4 mb-4 shadow">
+
+<div class="d-flex justify-content-between">
+
+<div>
+
+<h3>{{ item.job.title }}</h3>
+
+<p>{{ item.job.description }}</p>
+
+<p>
+Budget: ₹{{ item.job.budget }}
+</p>
+
+<p>
+Status:
+<strong>
+{{ item.job.status }}
+</strong>
+</p>
+
+</div>
+
+<div>
+
+<a href="/edit-job/{{ item.job.id }}/"
+class="btn btn-warning">
+
+Edit Job
+
+</a>
+
+</div>
+
+</div>
+
+<hr>
+
+<h4>Freelancer Bids</h4>
+
+{% for bid in item.bids %}
+
+<div class="border p-3 mb-3 rounded">
+
+<p>
+<strong>Freelancer:</strong>
+{{ bid.freelancer.username }}
+</p>
+
+<p>
+<strong>Bid Amount:</strong>
+₹{{ bid.amount }}
+</p>
+
+<p>
+<strong>Proposal:</strong>
+{{ bid.proposal }}
+</p>
+{% if bid.completed_file %}
+
+<hr>
+
+<p>
+<strong>
+Completed Work:
+</strong>
+</p>
+
+<a href="{{ bid.completed_file.url }}"
+class="btn btn-primary"
+target="_blank">
+
+Download File
+
+</a>
+
+{% endif %}
+
+<p>
+{% if bid.status == 'accepted' %}
+
+<span class="badge bg-success">
+Accepted
+</span>
+
+{% elif bid.status == 'pending' %}
+
+<span class="badge bg-warning text-dark">
+Pending
+</span>
+
+{% endif %}
+</p>
+
+<a href="/accept-bid/{{ bid.id }}/"
+class="btn btn-success">
+
+Accept
+
+</a>
+
+<a href="/reject-bid/{{ bid.id }}/"
+class="btn btn-danger">
+
+Reject
+
+</a>
+
+<button
+class="btn btn-info"
+data-bs-toggle="modal"
+data-bs-target="#ratingModal{{ bid.id }}">
+
+Rate Freelancer
+
+</button>
+
+<div class="modal fade"
+id="ratingModal{{ bid.id }}"
+tabindex="-1">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Rate Freelancer
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<form
+method="POST"
+action="/add-review/{{ bid.id }}/">
+
+{% csrf_token %}
+
+<label class="mb-2">
+Rating
+</label>
+
+<div class="star-rating mb-3">
+
+<input
+type="radio"
+id="5-stars-{{ bid.id }}"
+name="rating"
+value="5">
+
+<label for="5-stars-{{ bid.id }}">
+★
+</label>
+
+<input
+type="radio"
+id="4-stars-{{ bid.id }}"
+name="rating"
+value="4">
+
+<label for="4-stars-{{ bid.id }}">
+★
+</label>
+
+<input
+type="radio"
+id="3-stars-{{ bid.id }}"
+name="rating"
+value="3">
+
+<label for="3-stars-{{ bid.id }}">
+★
+</label>
+
+<input
+type="radio"
+id="2-stars-{{ bid.id }}"
+name="rating"
+value="2">
+
+<label for="2-stars-{{ bid.id }}">
+★
+</label>
+
+<input
+type="radio"
+id="1-star-{{ bid.id }}"
+name="rating"
+value="1">
+
+<label for="1-star-{{ bid.id }}">
+★
+</label>
+
+</div>
+<label>
+Comment
+</label>
+
+<textarea
+name="comment"
+class="form-control mb-3">
+</textarea>
+
+<button class="btn btn-primary">
+Submit Rating
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-warning">
+No bids yet.
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

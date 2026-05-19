@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Register
+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700;900&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'DM Sans',sans-serif;
+}
+
+body{
+background:#f7f7f7;
+}
+
+.container{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.form-box{
+width:650px;
+background:white;
+padding:50px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.08);
+}
+
+h1{
+font-size:52px;
+margin-bottom:15px;
+text-align:center;
+}
+
+.role{
+text-align:center;
+margin-bottom:40px;
+font-size:22px;
+color:#14a800;
+font-weight:700;
+}
+
+.input-group{
+margin-bottom:22px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-size:18px;
+font-weight:500;
+}
+
+input,
+textarea{
+width:100%;
+padding:16px;
+border:1px solid #ccc;
+border-radius:12px;
+font-size:17px;
+}
+
+button{
+width:100%;
+padding:18px;
+border:none;
+background:#14a800;
+color:white;
+font-size:20px;
+font-weight:700;
+border-radius:14px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#108500;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="form-box">
+
+<h1>
+Create Account
+</h1>
+
+<div class="role">
+
+{{ role|title }}
+
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="hidden"
+name="role"
+value="{{ role }}">
+
+<div class="input-group">
+
+<label>
+Username
+</label>
+
+<input type="text"
+name="username"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+Email
+</label>
+
+<input type="email"
+name="email"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+Password
+</label>
+
+<input type="password"
+name="password"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+Skills
+</label>
+
+<textarea
+name="skills"></textarea>
+
+</div>
+
+<div class="input-group">
+
+<label>
+Bio
+</label>
+
+<textarea
+name="bio"></textarea>
+
+</div>
+
+<button type="submit">
+
+Create Account
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Available Jobs</h2>
+
+{% for job in jobs %}
+<div class="card p-4 mb-3 shadow-sm">
+<h3>{{ job.title }}</h3>
+<p>{{ job.description }}</p>
+<p><strong>Budget:</strong> ₹{{ job.budget }}</p>
+<a href="/bid/{{ job.id }}/" class="btn btn-primary">Place Bid</a>
+</div>
+{% endfor %}
+{% endblock %}

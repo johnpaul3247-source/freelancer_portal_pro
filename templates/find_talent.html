@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<h1 class="text-center mb-5">
+Available Freelancers
+</h1>
+
+<div class="row">
+
+{% for profile in profiles %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow p-4">
+
+<h3>
+{{ profile.user.username }}
+</h3>
+
+<p>
+Role:
+{{ profile.role }}
+</p>
+
+<p>
+Skills:
+{{ profile.skills }}
+</p>
+
+<p>
+{{ profile.bio }}
+</p>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<h3>No freelancers found</h3>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

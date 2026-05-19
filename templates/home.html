@@ -1,0 +1,456 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<title>FreelancerHub</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'DM Sans', sans-serif;
+}
+
+body{
+    background:#fff;
+    color:#111;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:sticky;
+    top:0;
+    width:100%;
+    z-index:1000;
+    background:#1a1a1a;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#14a800;
+    font-size:28px;
+    font-weight:900;
+}
+
+.nav-center{
+    display:flex;
+    gap:28px;
+    align-items:center;
+}
+
+.nav-center a{
+    color:#fff;
+    font-size:15px;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.search-pill{
+    background:#2a2a2a;
+    border:1px solid #444;
+    padding:10px 18px;
+    border-radius:40px;
+    color:#aaa;
+    min-width:230px;
+    font-size:14px;
+}
+
+.login-btn{
+    color:#fff;
+}
+
+.signup-btn{
+    background:#14a800;
+    color:#fff;
+    padding:11px 22px;
+    border-radius:30px;
+    font-weight:700;
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    min-height:100vh;
+    background:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    width:100%;
+    padding:0 8%;
+    max-width:900px;
+}
+
+.hero h1{
+    color:#fff;
+    font-size:72px;
+    line-height:1.05;
+    margin-bottom:24px;
+    font-weight:900;
+}
+
+.hero p{
+    color:#d7d7d7;
+    font-size:22px;
+    line-height:1.7;
+    margin-bottom:40px;
+}
+
+.hero-search{
+    background:#fff;
+    border-radius:60px;
+    padding:10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:760px;
+}
+
+.hero-search input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:18px 24px;
+    font-size:17px;
+    border-radius:50px;
+}
+
+.hero-search button{
+    background:#14a800;
+    border:none;
+    color:#fff;
+    padding:18px 34px;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:700;
+}
+
+/* TRENDING */
+
+.trending-bar{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    background:#111;
+    color:#fff;
+    padding:18px 0;
+}
+
+.ticker-wrap{
+    display:flex;
+    align-items:center;
+    white-space:nowrap;
+}
+
+.ticker-label{
+    color:#14a800;
+    font-weight:800;
+    margin-left:40px;
+    margin-right:40px;
+}
+
+.ticker span{
+    margin-right:60px;
+    color:#e5e5e5;
+}
+
+/* TRUSTED */
+
+.trusted{
+    padding:90px 8%;
+    text-align:center;
+}
+
+.trusted h2{
+    font-size:36px;
+    margin-bottom:55px;
+}
+
+.brand-row{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:20px;
+}
+
+.brand{
+    font-size:26px;
+    color:#8a8a8a;
+    font-weight:700;
+}
+
+/* HOW IT WORKS */
+
+.how-section{
+    background:#f5f5f5;
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:60px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.card{
+    background:#fff;
+    padding:40px;
+    border-radius:24px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.06);
+}
+
+.card h3{
+    font-size:26px;
+    margin-bottom:18px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:#fff;
+    padding:80px 8% 30px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+    margin-bottom:60px;
+}
+
+.footer-col a{
+    display:block;
+    color:#aaa;
+    margin-bottom:14px;
+}
+
+.footer-bottom{
+    border-top:1px solid #333;
+    padding-top:25px;
+    display:flex;
+    justify-content:space-between;
+    color:#aaa;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        FreelancerHub
+    </div>
+
+    <div class="nav-center">
+        <a href="/login/?role=client">
+    Hire talent
+</a>
+
+<a href="/login/?role=freelancer">
+    Find work
+</a>
+        <a href="#">Pricing</a>
+    </div>
+
+    <div class="nav-right">
+
+        <div class="search-pill">
+            Search for talent
+        </div>
+
+        <a href="{% url 'login' %}" class="login-btn">
+            Log in
+        </a>
+
+        <a href="{% url 'register' %}" class="signup-btn">
+            Sign up
+        </a>
+
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <h1>
+            Grow at the speed of your ambition
+        </h1>
+
+        <p>
+            Hire experts who use AI to amplify their skills and impact.
+        </p>
+
+       <form
+class="hero-search"
+method="GET"
+action="/find-talent/">
+
+<input
+type="text"
+name="search"
+placeholder="I need website developer">
+
+<button type="submit">
+
+Find talent
+
+</button>
+
+</form>
+    </div>
+
+    <div class="trending-bar">
+
+        <div class="ticker-wrap">
+
+            <div class="ticker-label">
+                ● TRENDING SKILLS
+            </div>
+
+            <div class="ticker">
+                <span>Open AI ↗ +318%</span>
+                <span>AI Video ↗ +285%</span>
+                <span>React ↗ +438%</span>
+                <span>Django ↗ +991%</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="trusted">
+
+    <h2>
+        Trusted by leading brands
+    </h2>
+
+    <div class="brand-row">
+
+        <div class="brand">Microsoft</div>
+        <div class="brand">Airbnb</div>
+        <div class="brand">GitLab</div>
+        <div class="brand">Nasdaq</div>
+        <div class="brand">Bissell</div>
+        <div class="brand">Spotify</div>
+
+    </div>
+
+</section>
+
+<section class="how-section">
+
+    <h2 class="section-title">
+        How it works
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Post a job</h3>
+            <p>Describe your project and get proposals fast.</p>
+        </div>
+
+        <div class="card">
+            <h3>Choose talent</h3>
+            <p>Browse profiles, reviews, and portfolios.</p>
+        </div>
+
+        <div class="card">
+            <h3>Get work done</h3>
+            <p>Pay securely and leave a review.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div class="footer-col">
+            <h4>About</h4>
+            <a href="#">Company</a>
+            <a href="#">Careers</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Clients</h4>
+            <a href="#">How to Hire</a>
+            <a href="#">Enterprise</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Freelancers</h4>
+            <a href="#">Find Work</a>
+            <a href="#">Community</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">Contact</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <div>
+            © 2026 FreelancerHub
+        </div>
+
+        <div>
+            Built with Django
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

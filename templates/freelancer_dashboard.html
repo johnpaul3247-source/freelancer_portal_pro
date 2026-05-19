@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+<div class="row">
+
+<!-- LEFT SIDEBAR -->
+
+<div class="col-md-3">
+
+<div class="card p-4 shadow mb-4 text-center">
+
+<h3>
+{{ request.user.username }}
+</h3>
+
+<p>
+Freelancer
+</p>
+
+<h5>
+⭐ {{ average_rating }}
+</h5>
+
+<hr>
+
+<div class="row text-center">
+
+<div class="col">
+
+<h5>
+{{ completed_jobs.count }}
+</h5>
+
+<p>
+Finished
+</p>
+
+</div>
+
+<div class="col">
+
+<h5>
+{{ accepted_jobs.count }}
+</h5>
+
+<p>
+Active
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card p-3 shadow">
+
+<a href="/freelancer-dashboard/"
+class="btn btn-light mb-2">
+
+Dashboard
+
+</a>
+
+<a href="/find-work/"
+class="btn btn-light mb-2">
+
+Find Work
+
+</a>
+
+<a href="/my-jobs/"
+class="btn btn-light mb-2">
+
+My Jobs
+
+</a>
+
+<a href="/reports/"
+class="btn btn-light mb-2">
+
+Reports
+
+</a>
+
+</div>
+
+</div>
+
+<!-- CENTER CONTENT -->
+
+<div class="col-md-6">
+
+<h2 class="mb-4">
+Jobs Recommended For You
+</h2>
+
+{% for job in jobs %}
+
+<div class="card p-4 shadow mb-4">
+
+<h4>
+{{ job.title }}
+</h4>
+
+<p>
+{{ job.description }}
+</p>
+
+<h5>
+₹{{ job.budget }}
+</h5>
+
+<a href="/bid/{{ job.id }}/"
+class="btn btn-success">
+
+Submit Proposal
+
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- RIGHT SIDEBAR -->
+
+<div class="col-md-3">
+
+<div class="card p-3 shadow mb-4">
+
+<h4>
+Active Proposals
+</h4>
+
+<hr>
+
+{% for bid in pending_jobs %}
+
+<p>
+{{ bid.job.title }}
+</p>
+
+{% empty %}
+
+<p>
+No active proposals
+</p>
+
+{% endfor %}
+
+</div>
+
+<div class="card p-3 shadow mb-4">
+
+<h4>
+Pending Works
+</h4>
+
+<hr>
+
+{% for bid in accepted_jobs %}
+
+<div class="mb-3">
+
+<p class="mb-1">
+<strong>
+{{ bid.job.title }}
+</strong>
+</p>
+
+<small class="text-muted">
+Work in progress
+</small>
+
+</div>
+
+{% empty %}
+
+<p>
+No pending works
+</p>
+
+{% endfor %}
+
+</div>
+
+<div class="card p-3 shadow">
+
+<h4>
+This Month's Earnings
+</h4>
+
+<hr>
+
+<h2 class="text-success">
+
+₹{{ total_earnings }}
+
+</h2>
+
+<p class="text-muted">
+Earned till today
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

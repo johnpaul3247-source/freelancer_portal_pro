@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-5">
+My Jobs
+</h1>
+
+<h3 class="mb-4">
+Accepted Works
+</h3>
+
+{% for bid in accepted_jobs %}
+
+<div class="card p-4 shadow mb-3">
+
+<h4>
+{{ bid.job.title }}
+</h4>
+
+<p>
+{{ bid.job.description }}
+</p>
+
+<span class="badge bg-success">
+Accepted
+</span>
+
+</div>
+
+<form method="POST"
+      action="/complete-job/{{ bid.id }}/"
+      enctype="multipart/form-data"
+      class="mt-3">
+
+{% csrf_token %}
+
+<label class="form-label">
+Upload Completed Work
+</label>
+
+<input type="file"
+       name="completed_file"
+       class="form-control mb-3">
+
+<button class="btn btn-success">
+
+Mark As Finished
+
+</button>
+
+</form>
+
+{% empty %}
+
+<p>
+No accepted works
+</p>
+
+{% endfor %}
+
+<hr class="my-5">
+
+<h3 class="mb-4">
+Pending Proposals
+</h3>
+
+{% for bid in pending_jobs %}
+
+<div class="card p-4 shadow mb-3">
+
+<h4>
+{{ bid.job.title }}
+</h4>
+
+<span class="badge bg-warning text-dark">
+Pending
+</span>
+
+</div>
+
+{% empty %}
+
+<p>
+No pending proposals
+</p>
+
+{% endfor %}
+
+<hr class="my-5">
+
+<h3 class="mb-4">
+Rejected Proposals
+</h3>
+
+{% for bid in rejected_jobs %}
+
+<div class="card p-4 shadow mb-3">
+
+<h4>
+{{ bid.job.title }}
+</h4>
+
+<span class="badge bg-danger">
+Rejected
+</span>
+
+</div>
+
+{% empty %}
+
+<p>
+No rejected proposals
+</p>
+
+{% endfor %}
+
+{% endblock %}
